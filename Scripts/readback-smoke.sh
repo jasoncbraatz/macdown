@@ -10,7 +10,7 @@
 #
 # It launches the FRESHLY-BUILT Debug app with MPHeadlessTestMode=1 so its windows are
 # transparent + off-screen (no desktop takeover), fires the four read verbs through the
-# freshly-built `macdown` CLI, prints each JSON reply, then quits the app. Reversible/
+# freshly-built `mdeditor` CLI, prints each JSON reply, then quits the app. Reversible/
 # self-cleaning: it only touches the instance it launched.
 #
 # Usage (from a GUI-session Terminal):

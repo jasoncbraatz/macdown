@@ -131,7 +131,7 @@ Add to `~/.zshrc` or `~/.bash_profile`:
 
 ```bash
 # mdeditor development kit paths
-export MDEDITOR_REPO="$HOME/Desktop/downloads/strike-zone/1216089018004712/macdown"
+export MDEDITOR_REPO="$HOME/Desktop/downloads/strike-zone/1216089018004712/mdeditor"
 export MDEDITOR_BUILD="$MDEDITOR_REPO/build/Release"
 export MDEDITOR_BUNDLE="$MDEDITOR_BUILD/mdeditor.app"
 

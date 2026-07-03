@@ -8,7 +8,7 @@
 # Usage:
 #   source DARWIN-SETUP.sh
 #   # Or add to ~/.zshrc or ~/.bash_profile:
-#   # source ~/Desktop/downloads/strike-zone/1216089018004712/macdown/DARWIN-SETUP.sh
+#   # source ~/Desktop/downloads/strike-zone/1216089018004712/mdeditor/DARWIN-SETUP.sh
 #
 
 set -e

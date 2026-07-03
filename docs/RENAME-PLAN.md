@@ -58,3 +58,7 @@ stays); `mcp/mdeditor_mcp.py` runs live in Jason's Claude app FROM this working 
 ## Verification scalars (not vibes)
 `git grep -ci macdown` == exclusion-list count only · tests 67/0 · fuzz PASS 4-known-open
 (7b-time) 0-new · Release builds · UI pass GREEN · app still opens Jason's real .md files.
+
+---
+
+## ✅ EXECUTED 2026-07-03 — ALL PHASES P0–P7 COMPLETE (incl. optional P7 folder+symlink+Release redeploy). Verification scalars all met; see MASTER-PLAN §11 ledger row 21. Rollback: tag `pre-rename`. Ship: tag `v1.0`.

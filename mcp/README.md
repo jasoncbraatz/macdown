@@ -41,7 +41,7 @@ known editing commands and local-file open/export — no eval/exec, no remote fe
 ```json
 "mdeditor": {
   "command": "/opt/homebrew/bin/python3",
-  "args": ["/Users/jasoncbraatz/Desktop/downloads/strike-zone/1216089018004712/macdown/mcp/mdeditor_mcp.py"],
+  "args": ["/Users/jasoncbraatz/Desktop/downloads/strike-zone/1216089018004712/mdeditor/mcp/mdeditor_mcp.py"],
   "env": {
     "MDEDITOR_CLI": "/absolute/path/to/mdeditor",
     "MDEDITOR_BUNDLE": "com.jasoncbraatz.mdeditor"
