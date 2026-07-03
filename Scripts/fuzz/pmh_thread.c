@@ -1,5 +1,5 @@
 /* pmh_thread.c — run pmh_markdown_to_elements on a pthread with a 512KB stack
- * (matching the NSOperationQueue _parseHighlightsQueue where MacDown's syntax
+ * (matching the NSOperationQueue _parseHighlightsQueue where mdeditor's syntax
  * highlighting parse actually runs — see HGMarkdownHighlighter.m -requestParsing).
  * Used to (a) find the real production stack-overflow floor for the peg
  * recursive-descent (finding 7b-stack: yy_Label/yy_ExplicitLink/yy_Link/yy_Inline

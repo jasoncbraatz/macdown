@@ -7,7 +7,7 @@ Targets the three attacker-reachable parsers a malicious .md can drive:
   - LibYAML 0.1.4 scanner (YAML front-matter)-> *.yaml
 
 Pathological cases focus on the real risk surfaces: unbounded nesting
-(MacDown runs hoedown at SIZE_MAX max_nesting), unbalanced span markers,
+(mdeditor runs hoedown at SIZE_MAX max_nesting), unbalanced span markers,
 huge/degenerate tables, ref-definition floods, and the CVE-2014-2525
 URI-escape overflow path.
 """

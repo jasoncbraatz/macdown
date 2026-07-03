@@ -5,7 +5,7 @@
  * malicious .md.
  *
  * Env override: MDFUZZ_PMH_EXT=1 enables pmh_EXT_NOTES (default pmh_EXT_NONE,
- * which is what MacDown ships).
+ * which is what mdeditor ships).
  */
 #include <stdio.h>
 #include <stdlib.h>

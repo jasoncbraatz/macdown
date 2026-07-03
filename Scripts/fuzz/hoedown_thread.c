@@ -1,5 +1,5 @@
 /* hoedown_thread.c — render on a pthread with a 512KB stack (matching
- * NSOperationQueue, where MacDown's parseMarkdown: runs). Used to find the
+ * NSOperationQueue, where mdeditor's parseMarkdown: runs). Used to find the
  * real production-safe max_nesting threshold at -O0. argv[1]=file argv[2]=nesting
  */
 #include <stdio.h>

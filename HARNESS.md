@@ -1,4 +1,4 @@
-# MacDown Test Harness & API
+# mdeditor Test Harness & API
 
 ## Blank Canvas Bug
 
@@ -110,19 +110,19 @@ The test harness provides a Swift/Objective-C API to:
 ### Build Steps
 
 ```bash
-cd macdown
+cd mdeditor
 
 # Install dependencies
 bundle install
 bundle exec pod install
 
-# Build via Xcode (scheme: MacDown)
-xcodebuild -workspace MacDown.xcworkspace \
-  -scheme MacDown \
+# Build via Xcode (scheme: mdeditor)
+xcodebuild -workspace mdeditor.xcworkspace \
+  -scheme mdeditor \
   -configuration Release \
   build
 
-# Output: build/Release/MacDown.app
+# Output: build/Release/mdeditor.app
 ```
 
 ### Devkit Setup (Darwin Configuration)
@@ -130,19 +130,19 @@ xcodebuild -workspace MacDown.xcworkspace \
 Add to `~/.zshrc` or `~/.bash_profile`:
 
 ```bash
-# MacDown development kit paths
-export MACDOWN_REPO="$HOME/Desktop/downloads/strike-zone/1216089018004712/macdown"
-export MACDOWN_BUILD="$MACDOWN_REPO/build/Release"
-export MACDOWN_BUNDLE="$MACDOWN_BUILD/MacDown.app"
+# mdeditor development kit paths
+export MDEDITOR_REPO="$HOME/Desktop/downloads/strike-zone/1216089018004712/macdown"
+export MDEDITOR_BUILD="$MDEDITOR_REPO/build/Release"
+export MDEDITOR_BUNDLE="$MDEDITOR_BUILD/mdeditor.app"
 
 # Xcode toolchain (already available via Command Line Tools)
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 
 # CocoaPods via bundler (from repo)
-alias pod='cd "$MACDOWN_REPO" && bundle exec pod'
+alias pod='cd "$MDEDITOR_REPO" && bundle exec pod'
 
 # Quick launch (for testing)
-alias macdown-dev='open -a "$MACDOWN_BUNDLE"'
+alias mdeditor-dev='open -a "$MDEDITOR_BUNDLE"'
 ```
 
 ## Implementation Plan
@@ -164,10 +164,10 @@ alias macdown-dev='open -a "$MACDOWN_BUNDLE"'
 
 ## Files Modified/Created
 
-- `macdown/MPTestHarness.h` - Test API header
-- `macdown/MPTestHarness.m` - Test API implementation
-- `macdown/MacDownTests/TestHarnessTests.m` - Test scenarios
-- `macdown/MacDown/Code/Document/MPDocument.m` - Bug fixes (in progress)
+- `mdeditor/Code/Testing/MPTestHarness.h` - Test API header
+- `mdeditor/Code/Testing/MPTestHarness.m` - Test API implementation
+- `mdeditorTests/TestHarnessTests.m` - Test scenarios
+- `mdeditor/Code/Document/MPDocument.m` - Bug fixes (in progress)
 - `HARNESS.md` - This file
 
 ## Known Issues

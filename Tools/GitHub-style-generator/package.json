@@ -1,10 +1,10 @@
 {
   "name": "github-style-generator",
   "version": "1.0.0",
-  "description": "Generates GitHub style for MacDown.",
+  "description": "Generates GitHub style for mdeditor.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MacDownApp/macdown/tree/master/Tools/GitHub-theme-generator"
+    "url": "https://github.com/jasoncbraatz/mdeditor/tree/master/Tools/GitHub-theme-generator"
   },
   "author": "Franklin Yu",
   "license": "MIT",

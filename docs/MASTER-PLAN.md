@@ -427,7 +427,7 @@ clean (☐ — 1st fuzz pass done 2026-06-30: 5 deep-nesting overflows; 7a fix i
   `kMPApplicationSuiteName=@"com.uranusjr.macdown"`. The **suite name** is live: mdeditor reads OLD
   MacDown's prefs domain for `filesToOpen`/`pipedContent` — fix all three → mdeditor identity,
   rebuild Release, verify launch + open/pipe still work. verify start: `grep -n uranusjr
-  MacDown/Code/Utility/MPGlobals.h`. ☐
+  MacDown/Code/Utility/MPGlobals.h`. ✅ FIXED 2026-07-03 (deep-rename session)
 - **PHASE 7 — Packaging & "make default" UX.** Proper signing → notarization; a tiny installer/script
   that registers mdeditor and sets it as the default `.md` handler cleanly (see done-this-session
   note for the `duti` recipe and the LS-pollution caveat). ☐

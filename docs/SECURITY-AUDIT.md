@@ -16,8 +16,8 @@ The realistic adversary is **attacker-controllable content**, not a remote netwo
 
 - **A malicious `.md` file** (downloaded, cloned, shared) opened in the editor, or markdown pasted
   in. Markdown → HTML → rendered in a JavaScript-enabled WebView. **This is the #1 risk (XSS).**
-- **Local IPC surfaces** the app exposes: the `x-macdown://` URL scheme (AppleEvent handler) and the
-  `macdown` CLI (`--control`). Any local process can drive the running app through them.
+- **Local IPC surfaces** the app exposes: the `x-mdeditor://` URL scheme (AppleEvent handler; legacy alias `x-macdown://`) and the
+  `mdeditor` CLI (`--control`). Any local process can drive the running app through them.
 - **Supply chain**: CocoaPods dependencies + the bundled C parsers (hoedown, pmh_parser).
 
 Out of scope (single-user local tool): multi-user auth, server hardening, remote network attackers.
@@ -33,7 +33,7 @@ Out of scope (single-user local tool): multi-user auth, server hardening, remote
 | 3 | ATS disabled globally (`NSAllowsArbitraryLoads=true`) + dead insecure-HTTP exception | MEDIUM | DONE 2026-06-30 (ATS→false, both exceptions removed) |
 | 4 | AppleScript enabled (`NSAppleScriptEnabled`) + **dangling** `OSAScriptingDefinition` | LOW/INFO | DONE 2026-06-30 (both keys removed) |
 | 5 | No App Sandbox, no Hardened Runtime (no entitlements file) | MEDIUM | PARTIAL 2026-06-30 (Hardened Runtime ON; App Sandbox deferred) |
-| 6 | Local transports (`x-macdown://` + CLI) — input validation | LOW | Reviewed (guarded) |
+| 6 | Local transports (`x-mdeditor://` + CLI) — input validation | LOW | Reviewed (guarded) |
 | 7 | C parsers (hoedown, pmh_parser, LibYAML) not fuzzed under ASan | MEDIUM | IN PROGRESS 2026-07-01 (fuzzed; 5 deep-nesting overflows; **7a hoedown FIXED+LANDED** cap=1000; **7b-heap pmh FIXED+LANDED** (val-stack grow-guard, fork-and-own); **7b-stack pmh FIXED+LANDED** (PMH_NESTING_CAP=12); **7c LibYAML FIXED+LANDED** (MDEDITOR_YAML_MAX_DEPTH=100 in loader.c via Podfile hook) — fuzz run.sh PASS, 0 known-open; only **7b-time sibling** (soft exponential-backtracking, cancellable) remains; CVE-2014-2525 ASan-validated) |
 | 8 | Dependency CVE sweep | MEDIUM | DONE 2026-06-30 (8 pods swept; LibYAML 0.1.4 CVE-2014-2525 patched) |
 | 9 | Gate hardening (`xcodebuild analyze` CI-blocking; `Scripts/fuzz/run.sh` per-file timeout) | LOW | PARTIAL 2026-07-01 (**per-file `FUZZ_TIMEOUT_S=15s` timeout LANDED** in `run.sh` via `perl -e 'alarm N; exec @ARGV'` — no more indefinite hangs; surfaces 7b-time-class exponential-backtracking as a distinct rc=142 signal; 4 latent 7b-time siblings discovered (`pmh_fuzz:backtick_runs.md/deep_blockquote.md/deep_list.md`, `hoedown_fuzz:deep_list.md`) + `KNOWN_OPEN`'d until per-parser time-budget guards land; **`xcodebuild analyze` CI-blocking still open**) |
@@ -82,7 +82,7 @@ larger, evaluate separately. See MASTER-PLAN §7 item 1.
   file/applewebdata/about/data) is consulted in `-webView:resource:willSendRequest:`; any remote
   subresource is cancelled (`return nil`). Kills beacon/SSRF and remote `<script>`/CSS `url()`.
 
-**Tests:** `MacDownTests/MPXSSHardeningTests.m` (16 headless: sanitizer strip/preserve + URL
+**Tests:** `mdeditorTests/MPXSSHardeningTests.m` (16 headless: sanitizer strip/preserve + URL
 allowlist). Full suite **67/0** Debug. **Live eyeball** (computer-use, fresh Debug, `xss-eyeball.md`):
 legit md + Prism code block + table render; an inline `<script>` did NOT change the title and an
 `<img onerror>` did NOT mutate the body (neither executed); `<iframe>` stripped; a remote `<img>`
@@ -147,7 +147,7 @@ tool" decision). Document whichever Jason chooses.
 
 ### 6. Local transports — input validation (Reviewed, LOW — guarded)
 
-Phase 3's `x-macdown://` + CLI transports are **allowlist-validated** by pure class methods on
+Phase 3's `x-mdeditor://` + CLI transports are **allowlist-validated** by pure class methods on
 `MPMainController` (unit-tested in `MPURLCommandTests`):
 - `+validatedCommandID:` — only ids in the editing-command registry are accepted.
 - `+validatedFileURLFromParam:` — only **absolute `file://`** URLs (no `http`/remote).
@@ -268,7 +268,7 @@ depth cap `MDEDITOR_YAML_MAX_DEPTH = 100`: a static counter around the
 the cap is hit, `load_node` returns `yaml_parser_set_composer_error(parser,
 "YAML nesting exceeds mdeditor depth cap", …)` instead of recursing further.
 Callers already treat any zero return as a parse failure, so the composer
-unwinds cleanly. The static counter is safe because MacDown's YAML lookup runs
+unwinds cleanly. The static counter is safe because mdeditor's YAML lookup runs
 one parse at a time on a dedicated queue. Applied idempotently in the `Podfile
 post_install` hook (mirrors the CVE-2014-2525 pattern — anchor is the exact
 original `load_node` body) and directly to the checked-in
@@ -281,7 +281,7 @@ Reversible: `git tag pre-7c`. See row 18 of the §11 ledger in MASTER-PLAN.md.
 `Scripts/fuzz/build.sh --cve-control` builds LibYAML with the `STRING_EXTEND`
 guard removed. On `corpus/cve_2014_2525.yaml` (verbatim tag, 5000 `%41` escapes)
 the **unpatched** build aborts with an ASan **heap-buffer-overflow** in
-`yaml_parser_scan_tag_uri` (reached via `yaml_parser_load` — MacDown's exact
+`yaml_parser_scan_tag_uri` (reached via `yaml_parser_load` — mdeditor's exact
 front-matter path); the **patched** build is clean. So the post_install fix
 demonstrably closes the overflow.
 
@@ -305,7 +305,7 @@ All 8 pods (post-Sparkle) enumerated against known CVEs (versions from `Podfile.
 | M13OrderedDictionary | 1.1.0 | No (in-proc data structure) | None known. |
 | MASPreferences | 1.3 | No (prefs window UI) | None known. |
 | PAPreferences | 0.5 | No (NSUserDefaults wrapper) | None known. |
-| GBCli | 1.1 | No (macdown-cmd arg parsing, local) | None known. |
+| GBCli | 1.1 | No (mdeditor-cmd arg parsing, local) | None known. |
 
 **LibYAML 0.1.4 — CVE-2014-2525 PATCHED 2026-06-30.** The decoded octet in
 `yaml_parser_scan_uri_escapes()` was copied into the heap string buffer with **no `STRING_EXTEND`**,

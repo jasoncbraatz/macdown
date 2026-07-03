@@ -1,8 +1,8 @@
 # mdeditor MCP server (Phase 3)
 
 Drive Jason's markdown editor (`mdeditor`) from the Claude desktop app. This is a **thin
-piggyback** on the same control surface the XCTest harness uses — it shells to the `macdown`
-CLI's read-back transport (`macdown --control "x-macdown://<verb>…"`), which sends a GetURL
+piggyback** on the same control surface the XCTest harness uses — it shells to the `mdeditor`
+CLI's read-back transport (`mdeditor --control "x-macdown://<verb>…"`), which sends a GetURL
 AppleEvent to the running app and prints the handler's JSON reply. One behaviour path, not two.
 
 SSOT for the phase: `docs/MASTER-PLAN.md` §6 · transport contract: `docs/MCP-TRANSPORT.md`.
@@ -33,7 +33,7 @@ known editing commands and local-file open/export — no eval/exec, no remote fe
   pops a one-time macOS Automation consent dialog ("… wants to control mdeditor") → click
   **Allow** once. It cannot work from a headless ssh session (AppleEvents don't cross the
   session boundary — see `docs/MCP-TRANSPORT.md`).
-- The `macdown` CLI must be built (target `macdown-cmd`, product `macdown`). Point `MDEDITOR_CLI`
+- The `mdeditor` CLI must be built (target `mdeditor-cmd`, product `mdeditor`). Point `MDEDITOR_CLI`
   at it, or the server searches PATH and the `build/ddata` Debug/Release products.
 
 ## Config (`claude_desktop_config.json`)
@@ -43,7 +43,7 @@ known editing commands and local-file open/export — no eval/exec, no remote fe
   "command": "/opt/homebrew/bin/python3",
   "args": ["/Users/jasoncbraatz/Desktop/downloads/strike-zone/1216089018004712/macdown/mcp/mdeditor_mcp.py"],
   "env": {
-    "MDEDITOR_CLI": "/absolute/path/to/macdown",
+    "MDEDITOR_CLI": "/absolute/path/to/mdeditor",
     "MDEDITOR_BUNDLE": "com.jasoncbraatz.mdeditor"
   }
 }

@@ -11,7 +11,7 @@ fully attacker-controlled bytes:
 | `pmh_thread.c` | pmh (on a **512KB pthread**, matching `_parseHighlightsQueue`) | finding 7b-stack floor-finder / cap control |
 
 `hoedown_thread.c` renders on a **512KB pthread stack** (matching the
-`NSOperationQueue` `parseQueue` MacDown actually parses on) to measure the real
+`NSOperationQueue` `parseQueue` mdeditor actually parses on) to measure the real
 production stack-overflow threshold.
 
 ## Use
@@ -33,7 +33,7 @@ other 31 corpus inputs).
 
 - **7a — hoedown body, FIXED.** `deep_blockquote.md` (tens of thousands of `> `)
   → stack-overflow in `parse_block` recursion. hoedown *ships* a `max_nesting`
-  guard; MacDown passed `SIZE_MAX`, disabling it. **Fix:** cap
+  guard; mdeditor passed `SIZE_MAX`, disabling it. **Fix:** cap
   `kMPRendererNestingLevel` at **1000** (`MPRenderer.m`). Measured overflow floor
   on the 512KB parseQueue stack at -O0 ≈ 2000–3000 → 1000 = 2–3× margin, ~20–30×
   beyond any realistic document. `run.sh` asserts the cap holds every run.
@@ -65,7 +65,7 @@ other 31 corpus inputs).
 On `corpus/cve_2014_2525.yaml` (a verbatim tag with 5000 `%41` escapes):
 
 - `yaml_fuzz_unpatched` → **ASan heap-buffer-overflow** in `yaml_parser_scan_tag_uri`
-  (reached via `yaml_parser_load` — MacDown's exact front-matter path). rc=134.
+  (reached via `yaml_parser_load` — mdeditor's exact front-matter path). rc=134.
 - `yaml_fuzz` (patched) → clean, rc=0.
 
 So the post_install `STRING_EXTEND` fix demonstrably closes the overflow.

@@ -584,7 +584,7 @@ YY_LOCAL(int) yyAccept(GREG *G, int tp0)\n\
 }\n\
 \n\
 YY_LOCAL(void) yyPush(GREG *G, char *text, int count, yythunk *thunk, YY_XTYPE YY_XVAR) {\n\
-  /* MacDown security patch: grow the value-stack (SECURITY-AUDIT finding 7b). */\n\
+  /* mdeditor security patch: grow the value-stack (SECURITY-AUDIT finding 7b). */\n\
   G->val += count;\n\
   while (G->valslen <= G->val - G->vals) {\n\
     long yyoff = G->val - G->vals;\n\

@@ -113,7 +113,7 @@ Run the **Debug** app once and confirm:
 ## 4. Ship the Release build
 
 - [ ] Headless matrix green (§1–§2) **and** UI verification done (§3).
-- [ ] Build Release: `xcodebuild -workspace MacDown.xcworkspace -scheme MacDown -configuration Release build`
+- [ ] Build Release: `xcodebuild -workspace mdeditor.xcworkspace -scheme mdeditor -configuration Release build`
       — note Release is pinned to `GCC_OPTIMIZATION_LEVEL=0` on purpose (launch-path UB workaround,
       commit `e645264`); don't "optimize" without doing MASTER-PLAN Phase 5.
 - [ ] Install / archive as needed; record the shipped commit.
@@ -126,5 +126,5 @@ Run the **Debug** app once and confirm:
 - [ ] `link`/`image` round-trips with a seeded pasteboard URL.
 - [ ] State-getter assertions for the view-toggle commands (`previewVisible` etc.).
 - [ ] `copyHtml` → assert pasteboard / `currentRenderedHTML`.
-- [ ] (Optional) split the command tests into their own `MacDownTests/MPCommandTests.m`
+- [ ] (Optional) split the command tests into their own `mdeditorTests/MPCommandTests.m`
       (needs a pbxproj target-membership add — verify with a fresh-clone build).

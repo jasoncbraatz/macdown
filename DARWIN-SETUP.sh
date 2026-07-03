@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-# DARWIN-SETUP.sh — MacDown development environment configuration
+# DARWIN-SETUP.sh — mdeditor development environment configuration
 #
-# Sets up the macOS development environment for building MacDown from our fork.
+# Sets up the macOS development environment for building mdeditor from our fork.
 # Configures environment variables, paths, and aliases for efficient development.
 #
 # Usage:
@@ -19,14 +19,14 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-echo -e "${GREEN}═══ MacDown Darwin Development Setup ═══${NC}"
+echo -e "${GREEN}═══ mdeditor Darwin Development Setup ═══${NC}"
 
 # ============================================================================
 # 1. REPOSITORY PATH
 # ============================================================================
 
-MACDOWN_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-echo -e "${GREEN}✓${NC} Repository: $MACDOWN_REPO"
+MDEDITOR_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+echo -e "${GREEN}✓${NC} Repository: $MDEDITOR_REPO"
 
 # ============================================================================
 # 2. XCODE TOOLCHAIN PATHS
@@ -49,7 +49,7 @@ for candidate in /Applications/Xcode.app /Applications/Xcode-beta.app; do
 done
 if [ -z "$XCODE_APP" ]; then
     echo -e "${YELLOW}!${NC} Full Xcode.app NOT installed (only CLT detected)."
-    echo "    Required for macdown-build/test. Install via Mac App Store, then run:"
+    echo "    Required for mdeditor-build/test. Install via Mac App Store, then run:"
     echo "      sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer"
     echo "      sudo xcodebuild -license accept"
     echo "      sudo xcodebuild -runFirstLaunch"
@@ -66,9 +66,9 @@ fi
 # 3. BUILD OUTPUT PATHS
 # ============================================================================
 
-MACDOWN_BUILD="$MACDOWN_REPO/build/Release"
-MACDOWN_BUNDLE="$MACDOWN_BUILD/MacDown.app"
-MACDOWN_EXECUTABLE="$MACDOWN_BUNDLE/Contents/MacOS/MacDown"
+MDEDITOR_BUILD="$MDEDITOR_REPO/build/Release"
+MDEDITOR_BUNDLE="$MDEDITOR_BUILD/mdeditor.app"
+MDEDITOR_EXECUTABLE="$MDEDITOR_BUNDLE/Contents/MacOS/mdeditor"
 
 # ============================================================================
 # 4. COCOAPODS SETUP
@@ -84,8 +84,8 @@ fi
 echo -e "${GREEN}✓${NC} Bundler available"
 
 # Function to run pod via bundler (from repo)
-macdown_pod() {
-    (cd "$MACDOWN_REPO" && bundle exec pod "$@")
+mdeditor_pod() {
+    (cd "$MDEDITOR_REPO" && bundle exec pod "$@")
 }
 
 # ============================================================================
@@ -93,11 +93,11 @@ macdown_pod() {
 # ============================================================================
 
 # Export for use in subshells
-export MACDOWN_REPO
+export MDEDITOR_REPO
 export XCODE_PATH
-export MACDOWN_BUILD
-export MACDOWN_BUNDLE
-export MACDOWN_EXECUTABLE
+export MDEDITOR_BUILD
+export MDEDITOR_BUNDLE
+export MDEDITOR_EXECUTABLE
 export DEVELOPER_DIR="$XCODE_PATH"
 
 echo -e "${GREEN}✓${NC} Environment variables set"
@@ -106,114 +106,114 @@ echo -e "${GREEN}✓${NC} Environment variables set"
 # 6. SHELL ALIASES & FUNCTIONS
 # ============================================================================
 
-# Build MacDown
-macdown-build() {
-    echo -e "${YELLOW}Building MacDown...${NC}"
-    cd "$MACDOWN_REPO"
+# Build mdeditor
+mdeditor-build() {
+    echo -e "${YELLOW}Building mdeditor...${NC}"
+    cd "$MDEDITOR_REPO"
 
     # Install pods if needed
     if [ ! -d "Pods" ]; then
         echo -e "${YELLOW}Installing CocoaPods dependencies...${NC}"
-        macdown_pod install
+        mdeditor_pod install
     fi
 
     # Build
     xcodebuild \
-        -workspace MacDown.xcworkspace \
-        -scheme MacDown \
+        -workspace mdeditor.xcworkspace \
+        -scheme mdeditor \
         -configuration Release \
         -derivedDataPath build \
         build
 
-    echo -e "${GREEN}✓ Build complete: $MACDOWN_BUNDLE${NC}"
+    echo -e "${GREEN}✓ Build complete: $MDEDITOR_BUNDLE${NC}"
 }
 
 # Clean build
-macdown-clean() {
+mdeditor-clean() {
     echo -e "${YELLOW}Cleaning build artifacts...${NC}"
-    cd "$MACDOWN_REPO"
+    cd "$MDEDITOR_REPO"
     xcodebuild clean
     rm -rf build/
     echo -e "${GREEN}✓ Clean complete${NC}"
 }
 
 # Launch built app
-macdown-run() {
-    if [ ! -d "$MACDOWN_BUNDLE" ]; then
-        echo -e "${RED}✗ Build not found at $MACDOWN_BUNDLE${NC}"
-        echo "  Run 'macdown-build' first"
+mdeditor-run() {
+    if [ ! -d "$MDEDITOR_BUNDLE" ]; then
+        echo -e "${RED}✗ Build not found at $MDEDITOR_BUNDLE${NC}"
+        echo "  Run 'mdeditor-build' first"
         return 1
     fi
 
-    echo -e "${YELLOW}Launching MacDown...${NC}"
-    open -a "$MACDOWN_BUNDLE"
+    echo -e "${YELLOW}Launching mdeditor...${NC}"
+    open -a "$MDEDITOR_BUNDLE"
 }
 
 # Run tests
-macdown-test() {
+mdeditor-test() {
     echo -e "${YELLOW}Running tests...${NC}"
-    cd "$MACDOWN_REPO"
+    cd "$MDEDITOR_REPO"
 
     xcodebuild \
-        -workspace MacDown.xcworkspace \
-        -scheme MacDownTests \
+        -workspace mdeditor.xcworkspace \
+        -scheme mdeditorTests \
         -configuration Debug \
         -derivedDataPath build \
         test
 }
 
 # Install development dependencies
-macdown-deps() {
+mdeditor-deps() {
     echo -e "${YELLOW}Installing dependencies...${NC}"
-    cd "$MACDOWN_REPO"
+    cd "$MDEDITOR_REPO"
     bundle install --deployment
-    macdown_pod install
+    mdeditor_pod install
     echo -e "${GREEN}✓ Dependencies installed${NC}"
 }
 
 # Print setup summary
-macdown-info() {
+mdeditor-info() {
     cat <<EOF
 
-${GREEN}MacDown Development Environment${NC}
+${GREEN}mdeditor Development Environment${NC}
 
-Repository:     $MACDOWN_REPO
-Build Output:   $MACDOWN_BUILD
-Bundle:         $MACDOWN_BUNDLE
+Repository:     $MDEDITOR_REPO
+Build Output:   $MDEDITOR_BUILD
+Bundle:         $MDEDITOR_BUNDLE
 Xcode:          $XCODE_PATH
 
 ${YELLOW}Available Commands:${NC}
 
-  macdown-deps      Install all dependencies (CocoaPods, Bundler)
-  macdown-build     Build MacDown in Release mode
-  macdown-clean     Clean build artifacts
-  macdown-run       Launch the built application
-  macdown-test      Run test suite
-  macdown-info      Show this information
+  mdeditor-deps      Install all dependencies (CocoaPods, Bundler)
+  mdeditor-build     Build mdeditor in Release mode
+  mdeditor-clean     Clean build artifacts
+  mdeditor-run       Launch the built application
+  mdeditor-test      Run test suite
+  mdeditor-info      Show this information
 
-  macdown_pod       Run pod commands (e.g., macdown_pod install)
+  mdeditor_pod       Run pod commands (e.g., mdeditor_pod install)
 
 ${YELLOW}Example Workflow:${NC}
 
-  macdown-deps      # Install dependencies (one-time)
-  macdown-build     # Build the app
-  macdown-run       # Launch to test
-  macdown-test      # Run tests
+  mdeditor-deps      # Install dependencies (one-time)
+  mdeditor-build     # Build the app
+  mdeditor-run       # Launch to test
+  mdeditor-test      # Run tests
 
   # Make changes to source code...
-  macdown-build     # Rebuild
-  macdown-run       # Test changes
+  mdeditor-build     # Rebuild
+  mdeditor-run       # Test changes
 
 ${YELLOW}Troubleshooting:${NC}
 
   • CocoaPods install fails:
-    Try: macdown_pod install --repo-update
+    Try: mdeditor_pod install --repo-update
 
   • Build fails with missing framework:
-    Try: macdown-clean && macdown-deps && macdown-build
+    Try: mdeditor-clean && mdeditor-deps && mdeditor-build
 
   • Tests fail to find headers:
-    Try: xcodebuild -workspace MacDown.xcworkspace -scheme MacDown build-for-testing
+    Try: xcodebuild -workspace mdeditor.xcworkspace -scheme mdeditor build-for-testing
 
 EOF
 }
@@ -224,13 +224,13 @@ EOF
 
 echo -e "${GREEN}✓${NC} Environment configured successfully"
 echo ""
-echo "Run ${YELLOW}macdown-info${NC} to see available commands."
+echo "Run ${YELLOW}mdeditor-info${NC} to see available commands."
 
 # Export functions for use in subshells
-export -f macdown-build
-export -f macdown-clean
-export -f macdown-run
-export -f macdown-test
-export -f macdown-deps
-export -f macdown-info
-export -f macdown_pod
+export -f mdeditor-build
+export -f mdeditor-clean
+export -f mdeditor-run
+export -f mdeditor-test
+export -f mdeditor-deps
+export -f mdeditor-info
+export -f mdeditor_pod

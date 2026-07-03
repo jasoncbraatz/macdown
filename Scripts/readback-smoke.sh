@@ -21,13 +21,13 @@ cd "$(dirname "$0")/.." || exit 1
 REPO="$PWD"
 PROD="$REPO/build/ddata/Build/Products/Debug"
 APP="$PROD/mdeditor.app/Contents/MacOS/mdeditor"
-CLI="$PROD/macdown"
+CLI="$PROD/mdeditor"
 BUNDLE="com.jasoncbraatz.mdeditor-debug"
 DOC="/tmp/readback-smoke.md"
 OUT="/tmp/readback-smoke.html"
 
 [ -x "$APP" ] || { echo "FAIL: fresh Debug app not built at $APP (run Scripts/test.sh or an Xcode Debug build first)"; exit 2; }
-[ -x "$CLI" ] || { echo "FAIL: fresh macdown CLI not built at $CLI"; exit 2; }
+[ -x "$CLI" ] || { echo "FAIL: fresh mdeditor CLI not built at $CLI"; exit 2; }
 
 printf '# Readback Smoke\n\nHello **world** from the read-back path.\n' > "$DOC"
 
@@ -44,10 +44,10 @@ sleep 5
 
 run() { echo "--- $1"; "$CLI" --control "$1" --bundle "$BUNDLE"; echo "(rc=$?)"; }
 
-run "x-macdown://status"
-run "x-macdown://get-text"
-run "x-macdown://render-html"
-run "x-macdown://export-html?path=file://$OUT"
+run "x-mdeditor://status"
+run "x-mdeditor://get-text"
+run "x-mdeditor://render-html"
+run "x-mdeditor://export-html?path=file://$OUT"
 echo "--- exported file head:"; head -c 200 "$OUT" 2>/dev/null; echo
 
 echo ">> quitting the headless instance (pid $APPPID) ..."

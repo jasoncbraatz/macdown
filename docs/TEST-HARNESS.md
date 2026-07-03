@@ -5,8 +5,8 @@
 > toolbar/menu editing command, and read back the rendered preview** — all in-process and
 > **headless**, so day-to-day development never has to commandeer Jason's desktop.
 >
-> Source: `MacDown/Code/Testing/MPTestHarness.{h,m}` (in the **app** target so it can reach the
-> running app objects). Tests live in `MacDownTests/MPTestHarnessTests.m`.
+> Source: `mdeditor/Code/Testing/MPTestHarness.{h,m}` (in the **app** target so it can reach the
+> running app objects). Tests live in `mdeditorTests/MPTestHarnessTests.m`.
 > SSOT for the bigger plan: `docs/MASTER-PLAN.md`. Last updated 2026-06-29.
 
 ---
@@ -20,7 +20,7 @@ Scripts/test.sh          # build Debug + run the full suite, headless (no window
 Or directly:
 
 ```bash
-xcodebuild test -workspace MacDown.xcworkspace -scheme MacDown \
+xcodebuild test -workspace mdeditor.xcworkspace -scheme mdeditor \
   -configuration Debug CODE_SIGNING_ALLOWED=NO
 ```
 

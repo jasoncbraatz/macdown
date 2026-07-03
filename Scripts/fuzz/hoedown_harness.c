@@ -1,5 +1,5 @@
 /* hoedown_harness.c — ASan/UBSan fuzz harness for hoedown 3.0.7
- * Mirrors MacDown's render config (all extensions; nesting = SIZE_MAX, matching
+ * Mirrors mdeditor's render config (all extensions; nesting = SIZE_MAX, matching
  * the raw/unguarded parser). Finding-7a fix is LANDED (2026-06-30): the product
  * caps kMPRendererNestingLevel=1000 in MPRenderer.m. run.sh drives this harness at
  * MDFUZZ_NESTING=1000 to model that product config (deep_blockquote is clean there);
@@ -10,7 +10,7 @@
  * Env overrides (for controlled tests):
  *   MDFUZZ_NESTING=<n>   override nesting cap (default SIZE_MAX = current HEAD;
  *                        set 1000 to model the recommended finding-7a fix)
- *   MDFUZZ_SMARTY=1      also run hoedown_html_smartypants (MacDown does when on)
+ *   MDFUZZ_SMARTY=1      also run hoedown_html_smartypants (mdeditor does when on)
  */
 #include <stdio.h>
 #include <stdlib.h>

@@ -3,7 +3,7 @@
 # mcp-live-smoke.sh — prove the python MCP code drives the live app end-to-end.
 #
 # Unlike test_mdeditor_mcp.py (which mocks the CLI), this calls the REAL MCP tool functions
-# against a REAL running app, so it exercises the full python -> macdown --control -> GetURL
+# against a REAL running app, so it exercises the full python -> mdeditor --control -> GetURL
 # AppleEvent -> JSON round trip. GUI-session only (same caveat as Scripts/readback-smoke.sh):
 # AppleEvents don't cross the ssh/GUI boundary, and the first run pops a one-time "… wants to
 # control mdeditor" TCC dialog -> click Allow.
@@ -15,12 +15,12 @@ cd "$(dirname "$0")/.." || exit 1
 REPO="$PWD"
 PROD="$REPO/build/ddata/Build/Products/Debug"
 APP="$PROD/mdeditor.app/Contents/MacOS/mdeditor"
-CLI="$PROD/macdown"
+CLI="$PROD/mdeditor"; [ -x "$CLI" ] || CLI="$PROD/macdown"  # legacy fallback
 PY=/opt/homebrew/bin/python3
 DOC=/tmp/mcp-live-smoke.md
 
 [ -x "$APP" ] || { echo "FAIL: build the Debug app first (Scripts/test.sh)"; exit 2; }
-[ -x "$CLI" ] || { echo "FAIL: build the macdown CLI first"; exit 2; }
+[ -x "$CLI" ] || { echo "FAIL: build the mdeditor CLI first"; exit 2; }
 
 printf '# MCP Live\n\nDriven via the **MCP** wrapper.\n' > "$DOC"
 pkill -f "Build/Products/Debug/mdeditor.app/Contents/MacOS/mdeditor" 2>/dev/null; sleep 1

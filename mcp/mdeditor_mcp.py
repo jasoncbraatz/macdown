@@ -3,7 +3,7 @@
 mdeditor MCP server (Phase 3) — drive Jason's markdown editor from the Claude desktop app.
 
 This is a THIN piggyback on the same control surface the XCTest harness uses: it shells to the
-`macdown` CLI's read-back transport (`macdown --control "x-macdown://<verb>…"`), which sends a
+`mdeditor` CLI's read-back transport (`mdeditor --control "x-macdown://<verb>…"`, legacy wire scheme), which sends a
 GetURL AppleEvent to the running app and prints the handler's JSON reply on stdout. One behaviour
 path, not two (see docs/MCP-TRANSPORT.md + docs/MASTER-PLAN.md §6).
 
@@ -13,7 +13,7 @@ login session (the Claude desktop app does) — the first call triggers a one-ti
 ssh session (AppleEvents don't cross the session boundary).
 
 Config (env, all optional):
-    MDEDITOR_CLI     absolute path to the `macdown` CLI binary. If unset, we search PATH and the
+    MDEDITOR_CLI     absolute path to the `mdeditor` CLI binary. If unset, we search PATH and the
                      usual build/install locations.
     MDEDITOR_BUNDLE  target app bundle id (default: com.jasoncbraatz.mdeditor — the release build;
                      set com.jasoncbraatz.mdeditor-debug to drive a Debug build).
@@ -23,7 +23,7 @@ Registration (claude_desktop_config.json):
     "mdeditor": {
         "command": "/opt/homebrew/bin/python3",
         "args": ["/Users/jasoncbraatz/Desktop/downloads/strike-zone/1216089018004712/macdown/mcp/mdeditor_mcp.py"],
-        "env": {"MDEDITOR_CLI": "/path/to/macdown"}
+        "env": {"MDEDITOR_CLI": "/path/to/mdeditor"}
     }
 """
 
@@ -56,28 +56,30 @@ DEFAULT_BUNDLE = "com.jasoncbraatz.mdeditor"
 
 
 # ---------------------------------------------------------------------------
-# Transport helper — shell to `macdown --control <url> [--bundle <id>]`.
+# Transport helper — shell to `mdeditor --control <url> [--bundle <id>]`.
 # ---------------------------------------------------------------------------
 def _cli_path() -> str:
-    """Locate the `macdown` CLI: env override, then PATH, then known build/install spots."""
+    """Locate the mdeditor CLI (legacy `macdown` fallback): env, PATH, then build spots."""
     env = os.environ.get("MDEDITOR_CLI")
     if env and Path(env).is_file():
         return env
-    found = shutil.which("macdown")
+    found = shutil.which("mdeditor") or shutil.which("macdown")
     if found:
         return found
     repo = Path(__file__).resolve().parent.parent
     candidates = [
-        repo / "build/ddata/Build/Products/Debug/macdown",
+        repo / "build/ddata/Build/Products/Debug/mdeditor",
+        repo / "build/ddata/Build/Products/Release/mdeditor",
+        repo / "build/ddata/Build/Products/Debug/macdown",   # legacy binary name
         repo / "build/ddata/Build/Products/Release/macdown",
         Path.home() / "Library/Developer/Xcode/DerivedData",  # searched below
     ]
-    for c in candidates[:2]:
+    for c in candidates[:4]:
         if c.is_file():
             return str(c)
     raise FileNotFoundError(
-        "macdown CLI not found. Set MDEDITOR_CLI to the built `macdown` binary "
-        "(target macdown-cmd, product `macdown`)."
+        "mdeditor CLI not found. Set MDEDITOR_CLI to the built `mdeditor` binary "
+        "(target mdeditor-cmd, product `mdeditor`)."
     )
 
 
@@ -114,6 +116,9 @@ async def _control(url: str) -> dict:
 
 
 def _url(verb: str, params: Optional[dict] = None) -> str:
+    # WIRE FORMAT: stays x-macdown until Jason relaunches Release from the renamed
+    # tree AND mdevernote consumers migrate — the app registers BOTH schemes
+    # (x-mdeditor primary, x-macdown legacy alias), so this is always routable.
     base = f"x-macdown://{verb}"
     if params:
         return base + "?" + urlencode(params)

@@ -273,7 +273,6 @@
 		1F3FC8A91C85AE9F000965E1 /* mdeditor.sdef */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = mdeditor.sdef; path = Resources/mdeditor.sdef; sourceTree = "<group>"; };
 		1F41FF7A1C8EEE9200FD9886 /* Templates */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Templates; path = Resources/Templates; sourceTree = "<group>"; };
 		1F4C8E99194AE0B9004BF82E /* MarkdownDocument.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = MarkdownDocument.icns; path = Resources/MarkdownDocument.icns; sourceTree = "<group>"; };
-		1F51C9A1194564670015A96F /* libPods-mdeditor-PAPreferences.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libPods-mdeditor-PAPreferences.a"; path = "../../../../Library/Developer/Xcode/DerivedData/MacDown-ggdtxvuybojeqbhjydkhilziizrv/Build/Products/Debug/libPods-mdeditor-PAPreferences.a"; sourceTree = "<group>"; };
 		1F56013E2099A1E60035F207 /* de-DE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-DE"; path = "Localization/de-DE.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		1F56013F2099A1E60035F207 /* de-DE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-DE"; path = "Localization/de-DE.lproj/MPExportPanelAccessoryViewController.strings"; sourceTree = "<group>"; };
 		1F5601402099A1E60035F207 /* de-DE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-DE"; path = "Localization/de-DE.lproj/MainMenu.strings"; sourceTree = "<group>"; };
@@ -757,9 +756,9 @@
 			isa = PBXGroup;
 			children = (
 				1F8A83551953453100B6BF69 /* Dependency */,
-				1FCDC9EB1944F89B00B1F966 /* MacDown */,
-				1FCDCA2F1944F96E00B1F966 /* MacDownTests */,
-				905EF1AA196164CA00FC3CE9 /* macdown-cmd */,
+				1FCDC9EB1944F89B00B1F966 /* mdeditor */,
+				1FCDCA2F1944F96E00B1F966 /* mdeditorTests */,
+				905EF1AA196164CA00FC3CE9 /* mdeditor-cmd */,
 				1FA6DE231941CC9E000409FB /* Frameworks */,
 				1FA6DE221941CC9E000409FB /* Products */,
 				AC6D1A361B8B63012D598BC7 /* Pods */,
@@ -781,7 +780,6 @@
 			isa = PBXGroup;
 			children = (
 				1FF1420119A8987500CF8A6A /* JavaScriptCore.framework */,
-				1F51C9A1194564670015A96F /* libPods-mdeditor-PAPreferences.a */,
 				1FC29F5B1944FC2600D616C7 /* XCTest.framework */,
 				1FF207621941CF22005B5654 /* WebKit.framework */,
 				1FA6DE241941CC9E000409FB /* Cocoa.framework */,
@@ -820,7 +818,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		1FCDC9EB1944F89B00B1F966 /* MacDown */ = {
+		1FCDC9EB1944F89B00B1F966 /* mdeditor */ = {
 			isa = PBXGroup;
 			children = (
 				B19F00B19F00B19F00000006 /* Testing */,
@@ -848,7 +846,7 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		1FCDCA2F1944F96E00B1F966 /* MacDownTests */ = {
+		1FCDCA2F1944F96E00B1F966 /* mdeditorTests */ = {
 			isa = PBXGroup;
 			children = (
 				B19F00B19F00B19F00000004 /* MPTestHarnessTests.m */,
@@ -887,7 +885,7 @@
 			path = "Dependency/YAML-framework";
 			sourceTree = SOURCE_ROOT;
 		};
-		905EF1AA196164CA00FC3CE9 /* macdown-cmd */ = {
+		905EF1AA196164CA00FC3CE9 /* mdeditor-cmd */ = {
 			isa = PBXGroup;
 			children = (
 				1FCD711A1A20BE2F00C028B5 /* version.h */,
@@ -924,7 +922,7 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1FA6DE201941CC9E000409FB /* MacDown */ = {
+		1FA6DE201941CC9E000409FB /* mdeditor */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1FA6DE551941CC9E000409FB /* Build configuration list for PBXNativeTarget "mdeditor" */;
 			buildPhases = (
@@ -949,7 +947,7 @@
 			productReference = 1FA6DE211941CC9E000409FB /* mdeditor.app */;
 			productType = "com.apple.product-type.application";
 		};
-		1FA6DE441941CC9E000409FB /* MacDownTests */ = {
+		1FA6DE441941CC9E000409FB /* mdeditorTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1FA6DE581941CC9E000409FB /* Build configuration list for PBXNativeTarget "mdeditorTests" */;
 			buildPhases = (
@@ -968,7 +966,7 @@
 			productReference = 1FA6DE451941CC9E000409FB /* mdeditorTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		905EF1A6196164CA00FC3CE9 /* macdown-cmd */ = {
+		905EF1A6196164CA00FC3CE9 /* mdeditor-cmd */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 905EF1B3196164CA00FC3CE9 /* Build configuration list for PBXNativeTarget "mdeditor-cmd" */;
 			buildPhases = (
@@ -1049,9 +1047,9 @@
 			);
 			projectRoot = "";
 			targets = (
-				1FA6DE201941CC9E000409FB /* MacDown */,
-				1FA6DE441941CC9E000409FB /* MacDownTests */,
-				905EF1A6196164CA00FC3CE9 /* macdown-cmd */,
+				1FA6DE201941CC9E000409FB /* mdeditor */,
+				1FA6DE441941CC9E000409FB /* mdeditorTests */,
+				905EF1A6196164CA00FC3CE9 /* mdeditor-cmd */,
 			);
 		};
 /* End PBXProject section */
@@ -1303,7 +1301,7 @@
 		};
 		1FA6DE4A1941CC9E000409FB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1FA6DE201941CC9E000409FB /* MacDown */;
+			target = 1FA6DE201941CC9E000409FB /* mdeditor */;
 			targetProxy = 1FA6DE491941CC9E000409FB /* PBXContainerItemProxy */;
 		};
 		1FE2197819534A5D00DB931F /* PBXTargetDependency */ = {
@@ -1313,7 +1311,7 @@
 		};
 		905EF1B5196164DD00FC3CE9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 905EF1A6196164CA00FC3CE9 /* macdown-cmd */;
+			target = 905EF1A6196164CA00FC3CE9 /* mdeditor-cmd */;
 			targetProxy = 905EF1B4196164DD00FC3CE9 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -1814,7 +1812,6 @@
 				INFOPLIST_FILE = "mdeditorTests/mdeditorTests-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(USER_LIBRARY_DIR)/Developer/Xcode/DerivedData/MacDown-ggdtxvuybojeqbhjydkhilziizrv/Build/Products/Debug",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.jasoncbraatz.${PRODUCT_NAME:rfc1034identifier:lower}";
@@ -1840,7 +1837,6 @@
 				INFOPLIST_FILE = "mdeditorTests/mdeditorTests-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(USER_LIBRARY_DIR)/Developer/Xcode/DerivedData/MacDown-ggdtxvuybojeqbhjydkhilziizrv/Build/Products/Debug",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.jasoncbraatz.${PRODUCT_NAME:rfc1034identifier:lower}";

@@ -2,7 +2,7 @@
 """
 Contract tests for the mdeditor MCP server — verb/URL mapping, JSON parsing, error handling.
 
-These MOCK the `macdown` CLI subprocess, so they run anywhere (CI, ssh, no app/GUI needed):
+These MOCK the `mdeditor` CLI subprocess, so they run anywhere (CI, ssh, no app/GUI needed):
 they assert that each tool builds the correct `x-macdown://` URL and faithfully returns the
 handler's JSON contract. The live cross-process path is covered separately by
 Scripts/readback-smoke.sh (GUI-session only).
