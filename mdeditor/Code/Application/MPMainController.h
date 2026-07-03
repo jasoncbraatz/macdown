@@ -1,6 +1,6 @@
 //
 //  MPMainController.h
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung  on 7/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -13,10 +13,10 @@
 
 @property (nonatomic, readonly) MPPreferences *preferences;
 
-#pragma mark - x-macdown:// control surface (Phase 3 MCP transport)
+#pragma mark - x-mdeditor:// control surface (Phase 3 MCP transport)
 
 /**
- * Allowlist-validate a candidate editing-command id for `x-macdown://command?id=<id>`.
+ * Allowlist-validate a candidate editing-command id for `x-mdeditor://command?id=<id>`.
  *
  * Returns @c candidate unchanged iff it is an EXACT, case-sensitive member of
  * @c +[MPDocument availableCommandIDs] (the very registry the test harness drives),
@@ -29,10 +29,10 @@
 + (NSString *_Nullable)validatedCommandID:(NSString *_Nullable)candidate;
 
 /**
- * Validate the @c url= parameter of `x-macdown://open?url=...`.
+ * Validate the @c url= parameter of `x-mdeditor://open?url=...`.
  *
  * Returns a @c file:// NSURL with an absolute path iff @c param parses to a local-file
- * URL, otherwise @c nil. Rejects non-file schemes (http/https/javascript/x-macdown/…)
+ * URL, otherwise @c nil. Rejects non-file schemes (http/https/javascript/x-mdeditor/…)
  * so the open verb is strictly a local-file opener and not a generic fetch / SSRF /
  * scheme-redirect vector. Does NOT require the file to exist (preserves the prior
  * open-or-create behaviour). Pure function; unit-tested headless. (Phase 4 tie-in.)
@@ -40,7 +40,7 @@
 + (NSURL *_Nullable)validatedFileURLFromParam:(NSString *_Nullable)param;
 
 /**
- * Validate the @c path= parameter of `x-macdown://export-html?path=...`.
+ * Validate the @c path= parameter of `x-mdeditor://export-html?path=...`.
  *
  * Returns a writable @c file:// NSURL iff @c param is a local-file URL with an absolute
  * path whose extension is @c html / @c htm (case-insensitive), otherwise @c nil. Stricter

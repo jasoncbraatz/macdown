@@ -1,8 +1,8 @@
 //
 //  MPTestHarnessTests.m
-//  MacDownTests
+//  mdeditorTests
 //
-//  Test scenarios using MPTestHarness API to validate MacDown functionality
+//  Test scenarios using MPTestHarness API to validate mdeditor functionality
 //  and verify the blank canvas bug is fixed.
 //
 
@@ -27,7 +27,7 @@
 
     // Create temporary directory for test files
     self.tempDir = [NSTemporaryDirectory()
-        stringByAppendingPathComponent:@"MacDownTests"];
+        stringByAppendingPathComponent:@"mdeditorTests"];
     [[NSFileManager defaultManager] createDirectoryAtPath:self.tempDir
                               withIntermediateDirectories:YES
                                                attributes:nil

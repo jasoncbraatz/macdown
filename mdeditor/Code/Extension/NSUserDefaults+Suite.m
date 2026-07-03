@@ -1,6 +1,6 @@
 //
 //  NSUserDefaults+Suite.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung on 19/11.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.

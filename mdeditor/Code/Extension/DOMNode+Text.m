@@ -1,6 +1,6 @@
 //
 //  DOMNode+Text.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung on 18/1.
 //  Copyright (c) 2015 Tzu-ping Chung . All rights reserved.

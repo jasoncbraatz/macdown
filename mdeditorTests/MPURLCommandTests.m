@@ -1,8 +1,8 @@
 //
 //  MPURLCommandTests.m
-//  MacDownTests
+//  mdeditorTests
 //
-//  Phase 3 (MCP transport) — contract tests for the x-macdown:// control-surface
+//  Phase 3 (MCP transport) — contract tests for the x-mdeditor:// control-surface
 //  validators on MPMainController. These cover the PURE validation layer (no GUI):
 //    • +validatedCommandID:        — the editing-command allowlist
 //    • +validatedFileURLFromParam: — the open-verb file-URL guard
@@ -67,7 +67,7 @@
 - (void)testNonFileOrMissingURLRejected
 {
     NSArray<NSString *> *bad = @[ @"", @"http://evil.example/x", @"https://evil.example",
-                                  @"javascript:alert(1)", @"x-macdown://command?id=strong",
+                                  @"javascript:alert(1)", @"x-mdeditor://command?id=strong",
                                   @"ftp://host/f", @"foo.md" ];
     for (NSString *p in bad)
         XCTAssertNil([MPMainController validatedFileURLFromParam:p],

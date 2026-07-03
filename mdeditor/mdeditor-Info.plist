@@ -84,9 +84,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>Macdown custom control</string>
+			<string>mdeditor custom control</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>x-mdeditor</string>
 				<string>x-macdown</string>
 			</array>
 		</dict>

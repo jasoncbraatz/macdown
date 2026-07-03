@@ -1,8 +1,8 @@
 //
 //  MPTestHarness.h
-//  MacDown
+//  mdeditor
 //
-//  Testing API for validating MacDown functionality without UI automation.
+//  Testing API for validating mdeditor functionality without UI automation.
 //  Provides programmatic access to document state, preview content, and operations.
 //
 
@@ -12,7 +12,7 @@
 @class MPDocument;
 
 /**
- * MPTestHarness: API for testing MacDown without UI robot automation.
+ * MPTestHarness: API for testing mdeditor without UI robot automation.
  *
  * Provides methods to:
  * - Inspect document and preview state

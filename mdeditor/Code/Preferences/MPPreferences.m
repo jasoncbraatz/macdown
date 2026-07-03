@@ -1,6 +1,6 @@
 //
 //  MPPreferences.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung  on 7/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -226,7 +226,7 @@ static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
 /** Load app-default preferences on first launch.
  *
  * Preferences that need to be initialized manually are put here, and will be
- * applied when the user launches MacDown the first time.
+ * applied when the user launches mdeditor the first time.
  *
  * Avoid putting preferences that doe not need initialization here. E.g. a
  * boolean preference defaults to `NO` implicitly (because `nil.booleanValue` is
@@ -264,10 +264,10 @@ static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
 /** Load default preferences when the app launches.
  *
  * Preferences that need to be initialized manually are put here, and will be
- * applied when the user launches MacDown.
+ * applied when the user launches mdeditor.
  *
  * This differs from -loadDefaultPreferences in that it is invoked *every time*
- * MacDown is launched, making it suitable to perform backward-compatibility
+ * mdeditor is launched, making it suitable to perform backward-compatibility
  * checks.
  *
  * @see -loadDefaultPreferences

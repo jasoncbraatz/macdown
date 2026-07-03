@@ -1,6 +1,6 @@
 //
 //  MPArgumentProcessor.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung on 02/12.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -54,7 +54,7 @@ static NSString * const kMPBundleKey = @"bundle";
                       flags:GBOptionNoValue];
     // Phase 3 read-back transport (see MPArgumentProcessor.h).
     [options registerOption:0 long:kMPControlKey
-                description:@"Send an x-macdown:// control URL to the running app and "
+                description:@"Send an x-mdeditor:// control URL to the running app and "
                             @"print the JSON reply to stdout (read-back transport)."
                       flags:GBValueRequired];
     [options registerOption:0 long:kMPBundleKey

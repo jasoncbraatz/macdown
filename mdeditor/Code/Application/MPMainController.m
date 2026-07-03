@@ -1,6 +1,6 @@
 //
 //  MPMainController.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung  on 7/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -122,16 +122,16 @@ NS_INLINE void treat()
           forEventClass:kInternetEventClass andEventID:kAEGetURL];
 }
 
-// x-macdown:// control surface (Phase 3 MCP transport). Two verbs today:
-//   open:    x-macdown://open?url=file:///path/to/a/file
-//   command: x-macdown://command?id=strong        (any +[MPDocument availableCommandIDs])
+// x-mdeditor:// control surface (Phase 3 MCP transport). Two verbs today:
+//   open:    x-mdeditor://open?url=file:///path/to/a/file
+//   command: x-mdeditor://command?id=strong        (any +[MPDocument availableCommandIDs])
 // Both route through the SAME registry the test harness drives (-[MPDocument
 // invokeCommandID:sender:error:]) — one behaviour path, not two. Inputs are
 // allowlist-validated (see +validatedCommandID:/+validatedFileURLFromParam:) so the
 // scheme can't be turned into a fetch/SSRF or command-injection vector (Phase 4 tie-in).
 // Read-back verbs (get-text/render-html/export-html/status) return the front document's
 // state in the JSON reply; the CLI/MCP captures that reply by sending GetURL directly
-// (macdown-cmd --control, see docs/MCP-TRANSPORT.md). `open`/`command` stay one-shot.
+// (mdeditor-cmd --control, see docs/MCP-TRANSPORT.md). `open`/`command` stay one-shot.
 - (void)openUrlSchemeAppleEvent:(NSAppleEventDescriptor *)event
                  withReplyEvent:(NSAppleEventDescriptor *)reply
 {
@@ -145,7 +145,7 @@ NS_INLINE void treat()
     }
 }
 
-// Parse + dispatch an x-macdown:// control URL. Returns a JSON status string. UI-touching
+// Parse + dispatch an x-mdeditor:// control URL. Returns a JSON status string. UI-touching
 // (opens documents / invokes commands), so it is exercised via the live GUI pass; the pure
 // validation it delegates to is unit-tested headless (MPURLCommandTests).
 - (NSString *)mp_handleControlURLString:(NSString *)urlString
@@ -232,7 +232,7 @@ NS_INLINE void treat()
 
     // ---- Read-back verbs (Phase 3 read-back). These return the front document's state
     // in the JSON reply; the CLI/MCP captures that reply by sending GetURL directly (see
-    // macdown-cmd --control + docs/MCP-TRANSPORT.md). All are read-only except export-html,
+    // mdeditor-cmd --control + docs/MCP-TRANSPORT.md). All are read-only except export-html,
     // which writes the rendered HTML to a validated .html/.htm path (Phase 4 write-surface).
     else if ([verb isEqualToString:@"get-text"])
     {

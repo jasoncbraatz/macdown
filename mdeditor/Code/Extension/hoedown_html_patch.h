@@ -1,13 +1,13 @@
 //
 //  hoedown_html_patch.h
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung  on 14/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
 //
 
-#ifndef MacDown_hoedown_html_patch_h
-#define MacDown_hoedown_html_patch_h
+#ifndef mdeditor_hoedown_html_patch_h
+#define mdeditor_hoedown_html_patch_h
 
 static unsigned int HOEDOWN_HTML_USE_TASK_LIST = (1 << 4);
 static unsigned int HOEDOWN_HTML_BLOCKCODE_LINE_NUMBERS = (1 << 5);

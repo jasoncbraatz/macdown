@@ -1,6 +1,6 @@
 //
 //  MPXSSHardeningTests.m
-//  MacDownTests
+//  mdeditorTests
 //
 //  Phase 4 (security audit) — contract tests for the preview-WebView XSS hardening
 //  (SECURITY-AUDIT.md finding 1). These cover the two PURE logic units, headlessly:

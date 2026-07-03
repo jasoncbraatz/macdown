@@ -1,8 +1,8 @@
 //
 //  MPTestHarness.m
-//  MacDown
+//  mdeditor
 //
-//  Testing API implementation for programmatic MacDown testing.
+//  Testing API implementation for programmatic mdeditor testing.
 //
 
 #import "MPTestHarness.h"
@@ -380,7 +380,7 @@ static NSError *MPTestError(NSString *description, int code) {
 + (NSString *)diagnosticReport {
     NSMutableString *report = [NSMutableString string];
 
-    [report appendString:@"=== MacDown Diagnostic Report ===\n\n"];
+    [report appendString:@"=== mdeditor Diagnostic Report ===\n\n"];
 
     // Document info
     MPDocument *doc = [self currentDocument];

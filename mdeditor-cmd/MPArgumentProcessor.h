@@ -1,6 +1,6 @@
 //
 //  MPArgumentProcessor.h
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung on 02/12.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -17,7 +17,7 @@
 @property (nonatomic, strong, readonly) NSArray *arguments;
 
 // Phase 3 read-back transport. When --control <url> is given, the CLI does NOT do the
-// usual fire-and-forget launch; instead it sends that x-macdown:// URL to the running app
+// usual fire-and-forget launch; instead it sends that x-mdeditor:// URL to the running app
 // as a GetURL AppleEvent, waits for the reply, and prints the JSON status to stdout.
 // --bundle <id> overrides the target bundle id (default the release mdeditor), e.g. to
 // drive the Debug build (com.jasoncbraatz.mdeditor-debug) in tests.

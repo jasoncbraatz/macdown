@@ -1,6 +1,6 @@
 //
 //  MPDocument.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung  on 6/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -1988,12 +1988,12 @@ static void (^MPGetPreviewLoadingCompletionHandler(MPDocument *doc))()
 
 #define OPEN_FAIL_ALERT_INFORMATIVE NSLocalizedString( \
 @"Please check the path of your link is correct. Turn on \
-“Automatically create link targets” If you want MacDown to \
+“Automatically create link targets” If you want mdeditor to \
 create nonexistent link targets for you.", \
 @"preview navigation error information")
 
 #define AUTO_CREATE_FAIL_ALERT_INFORMATIVE NSLocalizedString( \
-@"MacDown can’t create a file for the clicked link because \
+@"mdeditor can’t create a file for the clicked link because \
 the current file is not saved anywhere yet. Save the \
 current file somewhere to enable this feature.", \
 @"preview navigation error information")

@@ -1,6 +1,6 @@
 //
 //  NSPasteboard+Types.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Tzu-ping Chung on 01/3.
 //  Copyright © 2016 Tzu-ping Chung . All rights reserved.

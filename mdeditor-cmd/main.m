@@ -1,6 +1,6 @@
 //
 //  main.m
-//  macdown-cmd
+//  mdeditor-cmd
 //
 //  Created by Esben Sorig on 30/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
@@ -18,19 +18,19 @@
 const NSUInteger kMPPathEncoding = NSUTF8StringEncoding;
 
 // Default target for --control. NOTE: kMPApplicationBundleIdentifier in MPGlobals.h is
-// still the stale upstream id (com.uranusjr.macdown — Phase 6 footgun), so the read-back
+// the app bundle id (com.jasoncbraatz.mdeditor — stale-id footgun FIXED in the 2026-07-03 deep rename), so the read-back
 // transport hardcodes the real shipping id here instead of trusting that constant.
 static NSString * const kMPControlDefaultBundleID = @"com.jasoncbraatz.mdeditor";
 
 
-NSRunningApplication *MPRunningMacDownInstance()
+NSRunningApplication *MPRunningmdeditorInstance()
 {
     NSArray *runningInstances = [NSRunningApplication
         runningApplicationsWithBundleIdentifier:kMPApplicationSuiteName];
     return runningInstances.firstObject;
 }
 
-void MPCollectPipedContentURLForMacDown(NSURL *url) {
+void MPCollectPipedContentURLFormdeditor(NSURL *url) {
     NSUserDefaults *defaults =
         [[NSUserDefaults alloc] initWithSuiteNamed:kMPApplicationSuiteName];
     
@@ -38,7 +38,7 @@ void MPCollectPipedContentURLForMacDown(NSURL *url) {
     [defaults synchronize];
 }
 
-void MPCollectForMacDown(NSOrderedSet<NSURL *> *urls)
+void MPCollectFormdeditor(NSOrderedSet<NSURL *> *urls)
 {
     NSUserDefaults *defaults =
         [[NSUserDefaults alloc] initWithSuiteNamed:kMPApplicationSuiteName];
@@ -52,7 +52,7 @@ void MPCollectForMacDown(NSOrderedSet<NSURL *> *urls)
 }
 
 /**
- * Data piped to macdown through stdin.
+ * Data piped to mdeditor through stdin.
  * 
  * @return Piped data if any, otherwise nil.
  */
@@ -78,7 +78,7 @@ NSData* MPPipedData() {
 }
 
 /**
- * Read-back transport (Phase 3): send an x-macdown:// control URL to the running app as a
+ * Read-back transport (Phase 3): send an x-mdeditor:// control URL to the running app as a
  * GetURL AppleEvent, WAIT for the reply, and print the handler's JSON status (carried in
  * keyDirectObject) to stdout. Returns 0 on a captured reply, 1 otherwise.
  *
@@ -153,7 +153,7 @@ int main(int argc, const char * argv[])
         NSData *dataFromPipe = MPPipedData();
         
         if (dataFromPipe) {
-            // Store piped content in a temporary file which will be read by MacDown on launch
+            // Store piped content in a temporary file which will be read by mdeditor on launch
             NSString *fileName = [NSString stringWithFormat:@"%@_%@", [[NSProcessInfo processInfo] globallyUniqueString], @"pipedText.txt"];
             NSURL *fileURL = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:fileName]];
             
@@ -161,12 +161,12 @@ int main(int argc, const char * argv[])
             [dataFromPipe writeToFile:fileURL.path options:0 error:&writeError];
             
             if (writeError == nil) {
-                MPCollectPipedContentURLForMacDown(fileURL);
+                MPCollectPipedContentURLFormdeditor(fileURL);
             }
         }
 
         // Treat all arguments as file names to open. Convert them to absolute
-        // paths and store them (as an array) in MacDown's user defaults to
+        // paths and store them (as an array) in mdeditor's user defaults to
         // be opened later.
         NSString *pwd = [NSFileManager defaultManager].currentDirectoryPath;
         NSURL *pwdUrl = [NSURL fileURLWithPath:pwd isDirectory:YES];
@@ -178,9 +178,9 @@ int main(int argc, const char * argv[])
             NSURL *url = [NSURL URLWithString:escaped relativeToURL:pwdUrl];
             [urls addObject:url];
         }
-        MPCollectForMacDown(urls);
+        MPCollectFormdeditor(urls);
 
-        // Launch MacDown.
+        // Launch mdeditor.
         [[NSWorkspace sharedWorkspace] launchAppWithBundleIdentifier:kMPApplicationBundleIdentifier options:NSWorkspaceLaunchDefault additionalEventParamDescriptor:nil launchIdentifier:nil];
     }
     return EXIT_SUCCESS;

@@ -1,6 +1,6 @@
 //
 //  MPTerminalPreferencesViewController.m
-//  MacDown
+//  mdeditor
 //
 //  Created by Niklas Berglund on 2017-01-11.
 //  Copyright © 2017 Tzu-ping Chung . All rights reserved.
@@ -90,7 +90,7 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    [self highlightMacdownInInfo];
+    [self highlightmdeditorInInfo];
     
     self.installUninstallButton.target = self;
     self.shellUtilityURL = nil;
@@ -121,33 +121,33 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
 #pragma mark - Private methods
 
 /**
- * Searches for the the macdown shell utility and invokes foundShellUtilityAtURL: if found.
+ * Searches for the the mdeditor shell utility and invokes foundShellUtilityAtURL: if found.
  */
 - (void)lookForShellUtility
 {
     __weak MPTerminalPreferencesViewController *weakSelf = self;
     MPDetectHomebrewPrefixWithCompletionhandler(^(NSString *output) {
-        NSString *macdownPath = MPCommandInstallationPath;
+        NSString *mdeditorPath = MPCommandInstallationPath;
         if (output)
         {
             NSCharacterSet *padding =
                 [NSCharacterSet whitespaceAndNewlineCharacterSet];
             NSString *prefix = [output stringByTrimmingCharactersInSet:padding];
-            macdownPath =
-                [prefix stringByAppendingPathComponent:@"bin/macdown"];
+            mdeditorPath =
+                [prefix stringByAppendingPathComponent:@"bin/mdeditor"];
         }
 
-        if ([[NSFileManager defaultManager] fileExistsAtPath:macdownPath])
-            weakSelf.shellUtilityURL = [NSURL fileURLWithPath:macdownPath];
+        if ([[NSFileManager defaultManager] fileExistsAtPath:mdeditorPath])
+            weakSelf.shellUtilityURL = [NSURL fileURLWithPath:mdeditorPath];
     });
 }
 
 - (void)installShellUtility
 {
-    // URL for macdown utility in .app bundle
+    // URL for mdeditor utility in .app bundle
     NSURL *sharedSupportURL = [NSBundle mainBundle].sharedSupportURL;
     NSString *utilityBundlePath =
-        [sharedSupportURL URLByAppendingPathComponent:@"bin/macdown"].path;
+        [sharedSupportURL URLByAppendingPathComponent:@"bin/mdeditor"].path;
 
     NSFileManager *fm = [NSFileManager defaultManager];
     if ([fm fileExistsAtPath:utilityBundlePath])
@@ -172,9 +172,9 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
 }
 
 /**
- * Highlights all occurences of "macdown" in the info-text
+ * Highlights all occurences of "mdeditor" in the info-text
  */
-- (void)highlightMacdownInInfo
+- (void)highlightmdeditorInInfo
 {
     NSString *infoString = self.infoTextField.stringValue;
     NSMutableAttributedString *attributedInfoString =
@@ -188,7 +188,7 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
     {
         searchRange.length = infoString.length - searchRange.location;
         NSRange foundRange =
-            [infoString rangeOfString:@"macdown"
+            [infoString rangeOfString:@"mdeditor"
                               options:NSLiteralSearch range:searchRange];
         
         if (foundRange.location != NSNotFound)
