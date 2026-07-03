@@ -21,8 +21,8 @@ cd "$(dirname "$0")/.."
 export PATH="/opt/homebrew/bin:$PATH"
 export LANG="${LANG:-en_US.UTF-8}"
 
-WORKSPACE="MacDown.xcworkspace"
-SCHEME="MacDown"
+WORKSPACE="mdeditor.xcworkspace"
+SCHEME="mdeditor"
 RESULT="build/last.xcresult"
 QUIET="${1:-}"
 

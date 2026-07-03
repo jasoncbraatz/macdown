@@ -3,11 +3,11 @@ platform :osx, "10.13"
 source 'https://github.com/MacDownApp/cocoapods-specs.git'  # Patched libraries.
 source 'https://cdn.cocoapods.org/'
 
-project 'MacDown.xcodeproj'
+project 'mdeditor.xcodeproj'
 
 inhibit_all_warnings!
 
-target "MacDown" do
+target "mdeditor" do
   pod 'handlebars-objc', '~> 1.4'
   pod 'hoedown', '~> 3.0.7', :inhibit_warnings => false
   pod 'JJPluralForm', '~> 2.1'
@@ -19,11 +19,11 @@ target "MacDown" do
   pod 'PAPreferences', '~> 0.4'
 end
 
-target "MacDownTests" do
+target "mdeditorTests" do
   pod 'PAPreferences', '~> 0.4'
 end
 
-target "macdown-cmd" do
+target "mdeditor-cmd" do
   pod 'GBCli', '~> 1.1'
 end
 
