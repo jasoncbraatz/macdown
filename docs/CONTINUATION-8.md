@@ -67,6 +67,15 @@ _Written 2026-07-03 (Cowork deep-rename session, Jason + Fable). The rename that
   the `d<N>` dev-suffix for post-tag builds; `Tools/update_build_number.sh` build phase stamps
   the product plist.
 
+## Housekeeping
+- Pre-v1.0 app bundle backup (verified readable): `/tmp/mdeditor.app.pre-v1.0-202607030634.bak`
+  (0.8.0d77/1156). /tmp clears on reboot — if you want it longer-lived, move it; the real rollback
+  is `git tag pre-rename` + rebuild anyway. Older redeploy backups: `~/.Trash/mdeditor.app.replaced-*`.
+- UI-pass scratch: `/tmp/p6-ui-pass.{md,html}` + `/tmp/p6-*.log`, `/tmp/v10-release-build.log` (disposable).
+- During the UI pass a stray click/keystroke (cmd+alt+p) landed in a hidden Evernote window before
+  the focus thief was identified — believed harmless (cursor placement + likely no-op shortcut),
+  but if Evernote looks odd, that's why.
+
 ## Discipline
 Reconcile in → student in → ONE bite → verify (known scalars) → teacher out → sync out.
 `git tag pre-<bite>` first. At wrap: `Scripts/ui-verify-due.sh` + `gate-selfcheck.sh`, bank
